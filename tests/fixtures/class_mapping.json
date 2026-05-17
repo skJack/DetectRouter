@@ -1,0 +1,10 @@
+{
+  "class_to_id": {
+    "deepseek-7b": 0,
+    "falcon-7b": 1
+  },
+  "id_to_class": {
+    "0": "deepseek-7b",
+    "1": "falcon-7b"
+  }
+}

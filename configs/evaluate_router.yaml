@@ -1,0 +1,50 @@
+experiment:
+  name: detect_router_eval
+  output_dir: artifacts
+  cache_dir: /path/to/huggingface/cache
+  seed: 42
+
+dataset_file: /path/to/eval.raw_data.json
+dataset_root: /path/to/eval/root
+class_mapping: /path/to/class_mapping.json
+router_checkpoint: /path/to/checkpoints/stage2_best.pt
+max_samples:
+skip_if_exists: false
+
+encoder:
+  name: llm2vec
+  pretrained: McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+  base_model: meta-llama/Llama-3-8B-Instruct
+  supervised_adapter: McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised
+  freeze_base: false
+  trust_remote_code: true
+  local_files_only: false
+
+prototype:
+  prototypes_per_class: 10
+  similarity: cosine
+  temperature: 0.1
+  feature_norm: true
+  init: xavier
+
+detector_pool:
+  method: sampling_discrepancy
+  analytic_sampling_discrepancy: true
+  local_files_only: false
+  # Keys must match class_mapping names. Values are HuggingFace ids or local model paths.
+  models:
+    deepseek-7b: deepseek-ai/deepseek-llm-7b-base
+    falcon-7b: tiiuae/falcon-7b
+    gpt-oss-20b: openai/gpt-oss-20b
+    gpt-j-6b: EleutherAI/gpt-j-6B
+    gpt-neo-2.7b: EleutherAI/gpt-neo-2.7B
+    gpt-neox-20b: EleutherAI/gpt-neox-20b
+    gpt2-xl: gpt2-xl
+    llama3-8b: meta-llama/Llama-3-8B-Instruct
+    opt-2.7b: facebook/opt-2.7b
+    qwen-3b: Qwen/Qwen2.5-3B
+
+router_batch_size: 32
+router_max_length: 512
+router_device: cuda
+detector_device: cuda

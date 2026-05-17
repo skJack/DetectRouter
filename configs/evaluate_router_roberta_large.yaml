@@ -1,0 +1,46 @@
+experiment:
+  name: detect_router_roberta_large_eval
+  output_dir: artifacts
+  cache_dir: /path/to/huggingface/cache
+  seed: 42
+
+dataset_file: /path/to/eval.raw_data.json
+dataset_root: /path/to/eval/root
+class_mapping: /path/to/class_mapping.json
+router_checkpoint: /path/to/roberta-large/checkpoints/stage2_best.pt
+max_samples:
+skip_if_exists: false
+
+encoder:
+  name: roberta-large
+  freeze_base: false
+  trust_remote_code: true
+  local_files_only: false
+
+prototype:
+  prototypes_per_class: 10
+  similarity: cosine
+  temperature: 0.1
+  feature_norm: true
+  init: xavier
+
+detector_pool:
+  method: sampling_discrepancy
+  analytic_sampling_discrepancy: true
+  local_files_only: false
+  models:
+    deepseek-7b: deepseek-ai/deepseek-llm-7b-base
+    falcon-7b: tiiuae/falcon-7b
+    gpt-oss-20b: openai/gpt-oss-20b
+    gpt-j-6b: EleutherAI/gpt-j-6B
+    gpt-neo-2.7b: EleutherAI/gpt-neo-2.7B
+    gpt-neox-20b: EleutherAI/gpt-neox-20b
+    gpt2-xl: gpt2-xl
+    llama3-8b: meta-llama/Llama-3-8B-Instruct
+    opt-2.7b: facebook/opt-2.7b
+    qwen-3b: Qwen/Qwen2.5-3B
+
+router_batch_size: 96
+router_max_length: 512
+router_device: cuda
+detector_device: cuda

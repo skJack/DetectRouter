@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detect-router"
+version = "0.1.0"
+description = "Clean implementation of DetectRouter for prototype-based routed LLM text detection."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy",
+  "pyyaml",
+  "tqdm",
+  "torch",
+  "transformers",
+]
+
+[project.optional-dependencies]
+llm2vec = ["peft"]
+dev = ["pytest"]
+
+[project.scripts]
+detect-router = "detect_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,62 @@
+experiment:
+  name: detect_router_llm2vec
+  output_dir: artifacts
+  cache_dir: /path/to/huggingface/cache
+  seed: 42
+
+dataset:
+  # JSON list. Stage 1 rows need text/source/class_id.
+  # Stage 2 rows need text/class_id/all_detector_scores.
+  train_file: /path/to/router_train.json
+  val_file: /path/to/router_val.json
+  class_mapping: /path/to/class_mapping.json
+  max_length: 512
+  num_workers: 4
+
+encoder:
+  # Use "roberta", "roberta-large", "llm2vec", or a HuggingFace model id/path.
+  name: llm2vec
+  # For LLM2Vec adapter-style checkpoints, set base_model and optionally supervised_adapter.
+  # For normal encoder checkpoints, leave these blank.
+  pretrained: McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+  base_model: meta-llama/Llama-3-8B-Instruct
+  supervised_adapter: McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised
+  freeze_base: false
+  trust_remote_code: true
+  local_files_only: false
+
+prototype:
+  prototypes_per_class: 10
+  similarity: cosine
+  temperature: 0.1
+  feature_norm: true
+  init: xavier
+  separation_margin: 0.5
+  separation_weight: 0.001
+  norm_weight: 0.0001
+
+stage1:
+  epochs: 8
+  batch_size: 32
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_steps: 200
+  ce_weight: 1.0
+
+stage2:
+  epochs: 8
+  batch_size: 32
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  warmup_steps: 200
+  ce_weight: 1.0
+  kl_weight: 1.0
+  anchor_weight: 1.0
+  score_temperature: 1.0
+
+runtime:
+  device: cuda
+  max_grad_norm: 1.0
+  logging_steps: 100
+  # resume_stage1: /path/to/stage1_best.pt
+  # resume_stage2: /path/to/stage2_best.pt

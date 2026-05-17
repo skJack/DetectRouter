@@ -1,0 +1,14 @@
+[
+  {
+    "text": "Validation text from source one.",
+    "source": "generated",
+    "class_id": 0,
+    "all_detector_scores": {"deepseek-7b": 2.2, "falcon-7b": 0.4}
+  },
+  {
+    "text": "Validation text from source two.",
+    "source": "generated",
+    "class_id": 1,
+    "all_detector_scores": {"deepseek-7b": 0.3, "falcon-7b": 2.4}
+  }
+]

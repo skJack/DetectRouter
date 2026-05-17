@@ -1,0 +1,14 @@
+[
+  {
+    "text": "Synthetic text from the first source.",
+    "source": "generated",
+    "class_id": 0,
+    "all_detector_scores": {"deepseek-7b": 3.0, "falcon-7b": 0.1}
+  },
+  {
+    "text": "Synthetic text from the second source.",
+    "source": "generated",
+    "class_id": 1,
+    "all_detector_scores": {"deepseek-7b": 0.2, "falcon-7b": 2.8}
+  }
+]

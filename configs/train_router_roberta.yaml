@@ -1,0 +1,52 @@
+experiment:
+  name: detect_router_roberta
+  output_dir: artifacts
+  cache_dir: /path/to/huggingface/cache
+  seed: 42
+
+dataset:
+  train_file: /path/to/router_train.json
+  val_file: /path/to/router_val.json
+  class_mapping: /path/to/class_mapping.json
+  max_length: 512
+  num_workers: 4
+
+encoder:
+  name: roberta
+  freeze_base: false
+  trust_remote_code: true
+  local_files_only: false
+
+prototype:
+  prototypes_per_class: 10
+  similarity: cosine
+  temperature: 0.1
+  feature_norm: true
+  init: xavier
+  separation_margin: 0.5
+  separation_weight: 0.001
+  norm_weight: 0.0001
+
+stage1:
+  epochs: 8
+  batch_size: 96
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_steps: 200
+  ce_weight: 1.0
+
+stage2:
+  epochs: 8
+  batch_size: 96
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  warmup_steps: 200
+  ce_weight: 1.0
+  kl_weight: 1.0
+  anchor_weight: 1.0
+  score_temperature: 1.0
+
+runtime:
+  device: cuda
+  max_grad_norm: 1.0
+  logging_steps: 200

@@ -1,0 +1,18 @@
+experiment:
+  name: smoke
+  output_dir: artifacts
+  seed: 7
+dataset:
+  train_file: tests/fixtures/router_train.json
+  val_file: tests/fixtures/router_val.json
+  class_mapping: tests/fixtures/class_mapping.json
+encoder:
+  name: roberta
+prototype:
+  prototypes_per_class: 2
+stage1:
+  epochs: 1
+stage2:
+  epochs: 1
+runtime:
+  device: cpu

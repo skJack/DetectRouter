@@ -1,0 +1,4 @@
+{
+  "original": ["Human passage one.", "Human passage two."],
+  "sampled": ["Machine passage one.", "Machine passage two."]
+}

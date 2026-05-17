@@ -1,0 +1,18 @@
+experiment:
+  name: smoke_eval
+  output_dir: artifacts
+dataset_file: tests/fixtures/eval.raw_data.json
+class_mapping: tests/fixtures/class_mapping.json
+router_checkpoint: tests/fixtures/router.pt
+encoder:
+  name: roberta
+prototype:
+  prototypes_per_class: 2
+detector_pool:
+  method: likelihood
+  local_files_only: true
+  models:
+    deepseek-7b: deepseek-ai/deepseek-llm-7b-base
+    falcon-7b: tiiuae/falcon-7b
+router_device: cpu
+detector_device: cpu
